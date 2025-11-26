@@ -20,8 +20,8 @@ To get this project up and running locally, follow these steps:
 
 1.  **Clone the Repository**:
     ```bash
-    git clone https://github.com/samueltuoyo15/virtual-dom-from-scratch.git
-    cd virtual-dom-from-scratch
+    git clone https://github.com/samueltuoyo15/virtual-dom-engine.git
+    cd virtual-dom-engine
     ```
 
 2.  **Install Dependencies**:
