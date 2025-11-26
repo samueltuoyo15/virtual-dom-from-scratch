@@ -1,6 +1,6 @@
 ### Virtual DOM Implementation from Scratch
 
-Dive into the core mechanics of web rendering with this project, a minimalist yet robust implementation of a Virtual DOM. Crafted with TypeScript and powered by Bun, it demonstrates efficient UI updates through a custom diffing algorithm, offering insights into how modern JavaScript frameworks optimize DOM manipulation. 🚀
+Dive into the core mechanics of web rendering with this project, a minimalist yet robust implementation of a Virtual DOM. Crafted with TypeScript and powered by Bun, it demonstrates efficient UI updates through a custom diffing algorithm, offering insights into how modern JavaScript frameworks optimize DOM manipulation. 
 
 ## Features
 *   **Custom Virtual DOM Implementation**: A hand-rolled Virtual DOM structure and rendering logic developed from first principles.
