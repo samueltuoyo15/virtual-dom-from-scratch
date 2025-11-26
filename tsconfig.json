@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "es2018" /* Sets the JS version for type checking (Babel handles the final emit). */,
+    "lib": [
+      "es2018",
+      "dom"
+    ] /* Include DOM library definitions for browser APIs (document, HTMLElement, etc.). */,
+    "module": "esnext" /* Use modern module syntax for imports/exports. */,
+    "moduleResolution": "node" /* Standard module resolution. */,
+
+    /* JSX Configuration for TS Checker */
+    "jsx": "react" /* Tell TypeScript to expect JSX syntax. */,
+    "jsxFactory": "s" /* Crucial: Tells the TypeScript checker that JSX compiles to s(...) calls. */,
+    "jsxFragmentFactory": "s" /* Sets the function for fragments, also using your custom 's'. */,
+
+    /* Type Checking */
+    "strict": true /* Enable all strict type-checking options for robust code. */,
+    "noImplicitReturns": true /* Catches missing return paths in functions. */,
+    "noUnusedLocals": true /* Helps keep your code clean. */,
+
+    /* Interop Constraints */
+    "esModuleInterop": true /* Standardize module imports. */,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Emit */
+    "outDir": "./dist-types" /* Where to place generated declaration files (if you enable declaration). */,
+    "noEmit": true /* CRUCIAL: Tells TypeScript NOT to generate JS files, as BABEL is handling the transpilation. */,
+
+    /* Completeness */
+    "skipLibCheck": true /* Skip checking third-party declaration files for speed. */
+  },
+
+  "include": ["src/**/*.ts", "src/**/*.tsx"] /* Only include source files. */
+}

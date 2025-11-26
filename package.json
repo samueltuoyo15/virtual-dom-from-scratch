@@ -1,0 +1,25 @@
+{
+  "name": "virtual-dom",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "babel src --extensions \".ts,.tsx,.js,.jsx\" --out-dir dist",
+    "dev:build": "babel src --extensions \".ts,.tsx,.js,.jsx\" --out-dir dist --watch & bun server.js",
+    "start": "bun run server.js"
+  },
+  "keywords": [
+    "virtual dom"
+  ],
+  "author": "Samuel Tuoyo",
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.4",
+  "devDependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "typescript": "^5.9.3"
+  }
+}
