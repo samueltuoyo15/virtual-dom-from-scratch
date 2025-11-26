@@ -1,9 +1,3 @@
-type VirtualDomNodeBluePrintBluePrint = {
-  type: string;
-  props: Record<string, any>;
-  children: (VirtualDomNodeBluePrintBluePrint | string)[];
-};
-
 function helper(
   type: string,
   props: Record<string, any> | null,
