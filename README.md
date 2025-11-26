@@ -1,13 +1,13 @@
-**Virtual DOM Implementation from Scratch**
+### Virtual DOM Implementation from Scratch
 
 Dive into the core mechanics of web rendering with this project, a minimalist yet robust implementation of a Virtual DOM. Crafted with TypeScript and powered by Bun, it demonstrates efficient UI updates through a custom diffing algorithm, offering insights into how modern JavaScript frameworks optimize DOM manipulation. 🚀
 
 ## Features
-*   ⚛️ **Custom Virtual DOM Implementation**: A hand-rolled Virtual DOM structure and rendering logic developed from first principles.
-*   🔍 **Efficient Diffing Algorithm**: Intelligently compares old and new Virtual DOM trees to calculate and apply only the necessary changes to the real DOM, minimizing costly manipulations.
-*   ✨ **Declarative UI Creation**: Define UI elements using a JSX-like syntax, providing a familiar and intuitive way to construct user interfaces.
-*   ⚡ **Bun Powered Server**: Utilizes Bun, a fast all-in-one JavaScript runtime, for serving the application with optimal performance during development.
-*   🔑 **TypeScript Type Safety**: Developed entirely with TypeScript, ensuring robust code, improved maintainability, and enhanced developer experience through static type checking.
+*   **Custom Virtual DOM Implementation**: A hand-rolled Virtual DOM structure and rendering logic developed from first principles.
+*   **Efficient Diffing Algorithm**: Intelligently compares old and new Virtual DOM trees to calculate and apply only the necessary changes to the real DOM, minimizing costly manipulations.
+*   **Declarative UI Creation**: Define UI elements using a JSX-like syntax, providing a familiar and intuitive way to construct user interfaces.
+*   **Bun Powered Server**: Utilizes Bun, a fast all-in-one JavaScript runtime, for serving the application with optimal performance during development.
+*   **TypeScript Type Safety**: Developed entirely with TypeScript, ensuring robust code, improved maintainability, and enhanced developer experience through static type checking.
 
 ## Technologies Used
 | Technology   | Description                                                     | Link                                       |
@@ -25,7 +25,7 @@ Follow these instructions to set up and run the project locally on your machine.
 
 1.  **Clone the Repository**:
     ```bash
-    git clone <repository-url>
+    git clone https://github.com/samueltuoyo15/virtual-dom-from-scratch
     ```
 2.  **Navigate to Project Directory**:
     ```bash
@@ -58,12 +58,12 @@ Follow these instructions to set up and run the project locally on your machine.
 
 We welcome contributions to this project! If you'd like to contribute, please follow these guidelines:
 
-*   ✨ Fork the repository.
-*   🌱 Create a new branch for your feature or bug fix: `git checkout -b feature/your-feature-name`.
-*   🛠️ Make your changes and ensure the code adheres to existing styles and patterns.
-*   ✅ Commit your changes with a clear and concise message.
-*   ⬆️ Push your branch to your forked repository.
-*   📬 Open a pull request, describing your changes in detail.
+*   Fork the repository.
+*   Create a new branch for your feature or bug fix: `git checkout -b feature/your-feature-name`.
+*   Make your changes and ensure the code adheres to existing styles and patterns.
+*   Commit your changes with a clear and concise message.
+*   Push your branch to your forked repository.
+*   Open a pull request, describing your changes in detail.
 
 ## License
 
