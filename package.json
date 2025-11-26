@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "babel src --extensions \".ts,.tsx,.js,.jsx\" --out-dir dist",
-    "dev:build": "babel src --extensions \".ts,.tsx,.js,.jsx\" --out-dir dist --watch & bun server.js",
-    "start": "bun run server.js"
+    "dev:build": "babel src --extensions \".ts,.tsx,.js,.jsx\" --out-dir dist --watch",
+    "start": "bun run index.html"
   },
   "keywords": [
     "virtual dom"

@@ -4,21 +4,19 @@ type VirtualDomNodeBluePrintBluePrint = {
   children: (VirtualDomNodeBluePrintBluePrint | string)[];
 };
 
-function s(
+function helper(
   type: string,
-  props: Record<string, any>,
+  props: Record<string, any> | null,
   ...children: (VirtualDomNodeBluePrintBluePrint | string)[]
 ): VirtualDomNodeBluePrintBluePrint {
-  return { type, props, children };
+  return { type, props: props ?? {}, children };
 }
 
 function createElement(node: VirtualDomNodeBluePrintBluePrint | string): Node {
-  // basically if the virtual dom is a simple string, then it's a text node
   if (typeof node === "string") {
     return document.createTextNode(node);
   }
 
-  // if it's an element node, then create real html elements
   const $el = document.createElement(node.type);
   updateProps($el as HTMLElement, node.props);
   node.children.map(createElement).forEach($el.appendChild.bind($el));
@@ -42,11 +40,6 @@ function changed(
   return false;
 }
 
-/*
-  The core VDOM function. Compares the old VDOM against the new VDOM
- and applies minimal changes to the Real DOM ($parent).
- */
-
 function updateElement(
   $parent: Node,
   newNode?: VirtualDomNodeBluePrintBluePrint | string,
@@ -55,20 +48,13 @@ function updateElement(
 ): void {
   const $currentElement = $parent.childNodes[index];
 
-  // 1. ADDITION: If there is a new node but no old node, append the new node.
   if (!oldNode) {
     $parent.appendChild(createElement(newNode!));
-  }
-  // If there is no new node but an old node exists, remove the current element.
-  else if (!newNode) {
+  } else if (!newNode) {
     $parent.removeChild($currentElement);
-  }
-  // If the node type or content has fundamentally changed.
-  else if (changed(newNode, oldNode)) {
+  } else if (changed(newNode, oldNode)) {
     $parent.replaceChild(createElement(newNode), $currentElement);
-  }
-  // Nodes are the same type, so reuse the current element.
-  else if (typeof newNode === "object" && typeof oldNode === "object") {
+  } else if (typeof newNode === "object" && typeof oldNode === "object") {
     updateProps($currentElement as HTMLElement, newNode.props, oldNode.props);
 
     const newLength = newNode.children.length;
@@ -98,6 +84,74 @@ function updateProps(
 
     if (!newValue) $el.removeAttribute(key);
     else if (newValue !== oldValue) $el.setAttribute(key, newValue);
+  }
+}
+
+function renderToASCII(
+  node: VirtualDomNodeBluePrintBluePrint | string,
+  indent: string = "",
+  isLast: boolean = true,
+): string {
+  let result = "";
+  const prefix = indent + (isLast ? "└── " : "├── ");
+
+  if (typeof node === "string") {
+    result += prefix + `"${node}"\n`;
+  } else {
+    const propsKeys = Object.keys(node.props);
+    const propsInfo =
+      propsKeys.length > 0 ? ` (props: ${propsKeys.join(", ")})` : "";
+
+    result += prefix + `<${node.type}>${propsInfo}\n`;
+
+    const newIndent = indent + (isLast ? "    " : "│   ");
+    const childCount = node.children.length;
+
+    node.children.forEach((child, i) => {
+      const isChildLast = i === childCount - 1;
+      result += renderToASCII(child, newIndent, isChildLast);
+    });
+  }
+  return result;
+}
+
+let isUpdateScheduled = false;
+let pendingUpdate: {
+  next: VirtualDomNodeBluePrintBluePrint | string;
+  current: VirtualDomNodeBluePrintBluePrint | string;
+} | null = null;
+
+const $root = document.getElementById("root");
+const $reload = document.getElementById("reload");
+const $display = document.getElementById("vdom-display");
+
+function displayTree(vdom: VirtualDomNodeBluePrintBluePrint | string) {
+  if ($display) {
+    if (typeof vdom === "string") {
+      $display.textContent = vdom;
+    } else {
+      $display.textContent = renderToASCII(vdom);
+    }
+  }
+}
+
+function processUpdateBatch() {
+  if (pendingUpdate) {
+    updateElement($root!, pendingUpdate.next, pendingUpdate.current);
+    currentVDOM = pendingUpdate.next;
+
+    displayTree(currentVDOM);
+  }
+  isUpdateScheduled = false;
+  pendingUpdate = null;
+}
+
+function scheduleUpdate(nextVDOM: VirtualDomNodeBluePrintBluePrint | string) {
+  pendingUpdate = { next: nextVDOM, current: currentVDOM };
+
+  if (!isUpdateScheduled) {
+    isUpdateScheduled = true;
+    requestAnimationFrame(processUpdateBatch);
   }
 }
 
@@ -136,13 +190,12 @@ const fruitsD = (
   </ul>
 );
 
-const $root = document.getElementById("root");
-const $reload = document.getElementById("reload");
+let currentVDOM = fruitsC;
 
-// Inital rendering for the first time
-updateElement($root!, fruitsC);
+updateElement($root!, currentVDOM);
+displayTree(currentVDOM);
 
-// Update/Diffing setup
 $reload?.addEventListener("click", () => {
-  updateElement($root!, fruitsB, fruitsA);
+  const nextVDOM = currentVDOM === fruitsC ? fruitsD : fruitsC;
+  scheduleUpdate(nextVDOM);
 });

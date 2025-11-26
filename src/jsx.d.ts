@@ -2,7 +2,12 @@ declare namespace JSX {
   interface IntrinsicElements {
     [elemName: string]: any;
   }
-  interface Element extends VirtualDomNodeBluePrintBluePrint {}
+
+  type Element = VirtualDomNodeBluePrintBluePrint | string;
 }
 
-interface Element extends VirtualDomNodeBluePrintBluePrint {}
+interface VirtualDomNodeBluePrintBluePrint {
+  type: string;
+  props: Record<string, any>;
+  children: (VirtualDomNodeBluePrintBluePrint | string)[];
+}
