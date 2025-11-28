@@ -88,7 +88,6 @@ This project is licensed under the ISC License - see the `package.json` file for
 
 ## Author
 **Samuel Tuoyo**
-**Samuel Tuoyo**
 *   LinkedIn: [https://www.linkedin.com/in/samuel-tuoyo-8568b62b6/](https://www.linkedin.com/in/samuel-tuoyo-8568b62b6/)
 *   X(formely Twitter): [https://x.com/TuoyoS26091](https://x.com/TuoyoS26091)
 
